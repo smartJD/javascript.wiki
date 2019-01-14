@@ -14,6 +14,7 @@ console.log(a)
 ---
 ### 3. spread
 spred 풀어버립니다. 풀어서 값이 입력되므로 깊은 복사처럼 주소복사가 아니라 모든 값이 전달됩니다.
+
 ```javascript
 const a = {
   name:"종",
