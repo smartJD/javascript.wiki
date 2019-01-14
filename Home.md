@@ -30,6 +30,7 @@ const b = [...a] //요렇게 하면 깊은 복사로 리스트가 전달됨
 ```
 ```javascript
 const [a,b] = [10,20,30] //이러면 10은 a로 20은 b로 전달이 됩니다.
+```
 ```javascript
 const a = {
   name:"종",
