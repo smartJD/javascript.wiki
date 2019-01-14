@@ -5,5 +5,9 @@ let은 지역변수
 let a = 10
 console.log(a)
 ```
-```python
-print(a)
+### 2. const
+const는 상수
+```javascript
+const a = 10
+console.log(a)
+```
