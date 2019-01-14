@@ -1,6 +1,6 @@
 ### 1. let
 let은 지역변수
 
-```{.js}  
+```javascript
 let a = 10
 console.log(a)
