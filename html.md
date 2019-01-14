@@ -1,5 +1,6 @@
 visual studio code에서
 html만 친 상태에서 html:5를 선택하면 html 기본형이 나오게 됩니다.
+ctrl + space를 쳐서 선택해도 됨
 
 ```html
 <!DOCTYPE html>
@@ -15,3 +16,6 @@ html만 친 상태에서 html:5를 선택하면 html 기본형이 나오게 됩�
 </body>
 </html>
 ```
+
+
+
