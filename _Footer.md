@@ -1,1 +1,1 @@
-made by L.J.D
+made by 덕이
