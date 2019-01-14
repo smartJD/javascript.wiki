@@ -29,5 +29,20 @@ const b = [...a] //요렇게 하면 깊은 복사로 리스트가 전달됨
 ```
 ```javascript
 const [a,b] = [10,20,30] //이러면 10은 a로 20은 b로 전달이 됩니다.
+```javascript
+const a = {
+  name:"종",
+  age:20,
+  gender:'male'
+}
+const {name, age} = a //val이라는 클래스에서 name과 age이 전달됨
+```
+```javascript
+const a = [10,20,30]
+const b = a.map( (v)=>{  //맵핑으로 통해서 v에는 10,20,30이 들어가게 됩니다.
+  console.log(v)
+  return v               //return값이 b에 들어가게 됩니다.
+})
+console.log(b)
 
 
