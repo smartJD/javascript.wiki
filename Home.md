@@ -48,7 +48,7 @@ console.log(b)
 ```javascript
 console.log( 10 == '10')  //자바스크립트는 True라고 판단함
 console.log( 10 === '10') //자바스크립트에서는 형이 다름을 판단하기 위해서는 ===으로 
-                            구분해주면 false가 나옴.
+                          //구분해주면 false가 나옴.
 
 
 
