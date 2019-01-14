@@ -44,6 +44,7 @@ const b = a.map( (v)=>{  //맵핑으로 통해서 v에는 10,20,30이 들어가�
   return v               //return값이 b에 들어가게 됩니다.
 })
 console.log(b)
+```
 ```javascript
 console.log( 10 == '10')  //자바스크립트는 True라고 판단함
 console.log( 10 === '10') //자바스크립트에서는 형이 다름을 판단하기 위해서는 ===으로 구분해주면 false가 나옴.
