@@ -1,6 +1,6 @@
 [불마 링크](https://bulma.io/documentation/)
 
-위의 경로에서 
+위의 경로에서 아래내용을 복사해서 html에 넣음
 ```html
 <link
       rel="stylesheet"
@@ -11,7 +11,8 @@
       src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"
     ></script>
 ```
-복사해서 html에 넣음
+
+className을 변경해서 마음껏 사용하면 됨.!!
 
 ```javascript
       <div className="container has-text-centered">
