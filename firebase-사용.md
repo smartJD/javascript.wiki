@@ -63,7 +63,7 @@ class App extends Component {
     ],
     task: ""
   }
-  componentDidMount(){
+  componentDidMount(){   //화면에 붙고나서 시작됨
     firestore.collection('tasks').doc('1').get()   //1번째 문서에서 doc.data를 불러옴
     .then(doc=>console.log(doc.data()))
   }
