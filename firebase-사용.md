@@ -29,3 +29,26 @@ firebase deploy
 ```console
 npm install --save firebase
 ```
+
+
+```javascript
+import app from 'firebase'
+
+
+
+const config = {
+    apiKey: "AIzaNtDI",
+    authDomain: "
+    databaseURL: "",
+    projectId: ",
+    storageBucket: "b",
+    messagingSenderId: "86"
+  };
+
+  app.initializeApp(config)
+
+  const firestore = new app.firestore()
+  firestore.settings({timestampsInSnaps:true})
+
+  export default firestore
+```
