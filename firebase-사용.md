@@ -68,3 +68,18 @@ class App extends Component {
     .then(doc=>console.log(doc.data()))
   }
 ```
+
+firebase에 넣은 내용을 get 하는 방법(가져오는 방법)
+```javascript
+  componentDidMount() {
+    const tasks = []
+    firestore.collection('tasks')
+      .get()            //firebase 내용 가져오는 명령
+      .then(docs => {
+        docs.forEach(   //firebase는 map을 사용할 수 없고 forEach를 사용함.
+          doc => tasks.push({ ...doc.data() })  //...을 통해서 펼쳐서 하나씩 넣음
+          )
+          this.setState({tasks})    
+          //get()이 된 다음에 갱신하도록 하기위해서 get() 안쪽에 집어넣음
+      }
+```
