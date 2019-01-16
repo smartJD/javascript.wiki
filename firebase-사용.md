@@ -14,3 +14,11 @@ firebase use --add
 
 firebase deploy
 ```
+
+***
+
+# 데이터 베이스 사용
+
+컬렉션 --> 도큐먼트
+
+           컬렉션 --> 도큐먼트
