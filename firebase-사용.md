@@ -33,8 +33,7 @@ npm install --save firebase
 
 ```javascript
 import app from 'firebase'
-
-
+import 'firebase/app'
 
 const config = {
     apiKey: "AIzaNtDI",
@@ -48,7 +47,24 @@ const config = {
   app.initializeApp(config)
 
   const firestore = new app.firestore()
-  firestore.settings({timestampsInSnaps:true})
-
+  firestore.settings({timestampsInSnapshots:true})
   export default firestore
+```
+
+
+```javascript
+import React, { Component } from 'react';
+import firestore from './firebase'    //firebase.js에서 firestore를 불러옴
+
+class App extends Component {
+  state = {
+    tasks: [
+      { todo: '회식참가' },
+    ],
+    task: ""
+  }
+  componentDidMount(){
+    firestore.collection('tasks').doc('1').get()   //1번째 문서에서 doc.data를 불러옴
+    .then(doc=>console.log(doc.data()))
+  }
 ```
