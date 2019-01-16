@@ -111,17 +111,14 @@ class App extends Component {
   click = () => {
     if(this.state.task ==="") return
     console.log("클릭")
-    firestore.collection('tasks').doc('5')
-    .set( {todo:this.state.task})
-    // .add( {todo:this.state.task}  ) 맨뒤에 추가할때는 add
+    firestore.collection('tasks').add( {todo:this.state.task}  )
+      .then(doc=>{
+        this.setState({
+          tasks: [...this.state.tasks, { todo: this.state.task,id:doc.id }],  //펼침상태로 넣고 추가로 넣음
+          task: ""
+        })    
+      }) 
 
-
-    this.setState({
-      tasks: [...this.state.tasks, { todo: this.state.task }],  //펼침상태로 넣고 추가로 넣음
-      task: ""
-    }
-    )
-  }
   change = (e) => {
     this.setState({
       task: e.target.value
