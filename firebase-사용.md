@@ -24,3 +24,8 @@ firebase deploy
            컬렉션 --> 도큐먼트
 
 이런 식으로 만들 수 있는데 도큐먼트가 모여 컬렉션이 되는 것임.
+
+데이터베이스 연결을 위해 설치 할 것들
+```console
+npm install --save firebase
+```
