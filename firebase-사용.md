@@ -83,3 +83,82 @@ firebase에 넣은 내용을 get 하는 방법(가져오는 방법)
           //get()이 된 다음에 갱신하도록 하기위해서 get() 안쪽에 집어넣음
       }
 ```
+
+```javascript
+class App extends Component {
+  state = {
+    tasks: [
+      { todo: '회식참가' },
+    ],
+    task: ""
+  }
+  componentDidMount() {
+    const tasks = []
+    firestore.collection('tasks')
+      .get()            //firebase 내용 가져오는 명령
+      .then(docs => {
+        docs.forEach(   //firebase는 map을 사용할 수 없고 forEach를 사용함.
+          doc => tasks.push({ ...doc.data(), id:doc.id })  //...을 통해서 펼쳐서 하나씩 넣음
+          )
+          this.setState({tasks})    
+          //get()이 된 다음에 갱신하도록 하기위해서 get() 안쪽에 집어넣음
+      }
+      
+      )
+    
+
+  }
+  click = () => {
+    if(this.state.task ==="") return
+    console.log("클릭")
+    firestore.collection('tasks').doc('5')
+    .set( {todo:this.state.task})
+    // .add( {todo:this.state.task}  ) 맨뒤에 추가할때는 add
+
+
+    this.setState({
+      tasks: [...this.state.tasks, { todo: this.state.task }],  //펼침상태로 넣고 추가로 넣음
+      task: ""
+    }
+    )
+  }
+  change = (e) => {
+    this.setState({
+      task: e.target.value
+
+    })
+  }
+  remove = (e) => {
+    firestore.collection('tasks').doc(e).delete()
+    const tasks = this.state.tasks.filter((task, i) => e !== task.id)
+    // 필터는 false인것만 삭제함 그래서 e와 i가 같으면 false를 반환해서 삭제시킴!!
+    this.setState({ tasks })
+
+    console.log(e)
+  }
+
+  render() {
+    const tasks = this.state.tasks
+    const tasksDis = tasks.map((task, i) => {
+      return <li key={task.id} onClick={() => this.remove(task.id)}>{task.todo}  </li>
+      // onClick = {this.remove(i)} 로 만들면 remove가 나오자마자 실햄됨
+      // 따라서 위에 처럼 함수가 선언되게 해야함. 
+    })
+    return (
+      <div className="App">
+        <input onChange={this.change} value={this.state.task}></input>
+        <button onClick={this.click}>저장</button>
+        <div>
+          <ul>
+            {tasksDis}
+          </ul>
+
+        </div>
+      </div>
+    );
+  }
+}
+
+export default App;
+```
+
