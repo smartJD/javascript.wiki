@@ -111,10 +111,12 @@ class App extends Component {
   click = () => {
     if(this.state.task ==="") return
     console.log("클릭")
-    firestore.collection('tasks').add( {todo:this.state.task}  )
+    firestore.collection('tasks').add( {todo:this.state.task}  ) 
+    ////firebase에서 id를 만들어주므로 현재는 없음
       .then(doc=>{
         this.setState({
-          tasks: [...this.state.tasks, { todo: this.state.task,id:doc.id }],  //펼침상태로 넣고 추가로 넣음
+          tasks: [...this.state.tasks, { todo: this.state.task,id:doc.id }],  
+          //펼침상태로 넣고 추가로 넣음. 지금 id가 있으므로 저장할 때도 id를 넣어서 저장함.
           task: ""
         })    
       }) 
