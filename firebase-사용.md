@@ -159,3 +159,8 @@ class App extends Component {
 export default App;
 ```
 
+.get()을 했을데 성공하면 .then이 실행이 되고, 실패하면 .catch()가 실행이 되게 만듭니다.
+이게바로 포로미스~~약속해줘~~
+
+
+
