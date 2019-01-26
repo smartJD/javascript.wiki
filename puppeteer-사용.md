@@ -1,8 +1,8 @@
-```
+```console
 npm install puppeteer
 ```
 
-```
+```javascript
 const pu = require('puppeteer')  //라이브러리 가져오기
 
 const run = async () => {
